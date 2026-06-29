@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recetario Digital</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+
+    <h1>Mi Recetario Digital </h1>
+
+    <nav>
+        <a href="{{ url_for('inicio') }}">Inicio</a>
+        <a href="{{ url_for('agregar') }}">Agregar receta</a>
+    </nav>
+
+    <hr>
+
+    {% block contenido %}
+    {% endblock %}
+
+</body>
+</html>

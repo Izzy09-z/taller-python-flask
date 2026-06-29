@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<form action="{{ url_for('buscar') }}" method="GET">
+
+    <input type="text"
+           name="q"
+           placeholder="Buscar receta">
+
+    <button type="submit">
+        Buscar
+    </button>
+
+</form>
+
+<br>
+
+{% for receta in recetas %}
+
+<div class="tarjeta">
+
+    <h2>{{ receta.nombre }}</h2>
+
+    <h3>Ingredientes</h3>
+
+    <p>{{ receta.ingredientes }}</p>
+
+    <h3>Preparación</h3>
+
+    <p>{{ receta.preparacion }}</p>
+
+    <a href="{{ url_for('eliminar',
+    id=receta.id) }}">
+        Eliminar
+    </a>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}
